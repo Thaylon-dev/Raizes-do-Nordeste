@@ -1,0 +1,201 @@
+.app-channel-page {
+    background:
+        radial-gradient(circle at top, rgba(224, 176, 75, 0.34), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(191, 75, 44, 0.1), transparent 26%),
+        linear-gradient(180deg, #f4ddbc 0%, #f7ead2 48%, #fff8f0 100%);
+}
+
+.app-channel-shell {
+    width: min(100%, 460px);
+    margin: 0 auto;
+    padding: var(--spacing-6) var(--spacing-4) var(--spacing-10);
+}
+
+.app-channel-top {
+    margin-bottom: var(--spacing-5);
+    padding: var(--spacing-6);
+    border-radius: var(--border-radius-2xl);
+    background:
+        radial-gradient(circle at top right, rgba(224, 176, 75, 0.32), transparent 28%),
+        linear-gradient(160deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--white);
+    box-shadow: var(--shadow-xl);
+}
+
+.app-channel-top h1 {
+    margin: var(--spacing-2) 0;
+    color: var(--white);
+}
+
+.channel-badge {
+    display: inline-flex;
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--border-radius-full);
+    background: rgba(255, 255, 255, 0.16);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.app-overview-card,
+.app-section {
+    background: rgba(255, 250, 243, 0.88);
+    border: 1px solid rgba(94, 42, 23, 0.08);
+    border-radius: var(--border-radius-2xl);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+}
+
+.app-overview-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-5);
+    padding: var(--spacing-5);
+}
+
+.app-overview-label {
+    display: block;
+    margin-bottom: var(--spacing-1);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.app-section {
+    margin-bottom: var(--spacing-5);
+    padding: var(--spacing-5);
+}
+
+.app-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+}
+
+.app-section-header a {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: var(--text-sm);
+}
+
+.app-chip-row,
+.app-filter-row {
+    display: flex;
+    gap: var(--spacing-2);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-2);
+    scrollbar-width: none;
+}
+
+.app-chip-row::-webkit-scrollbar,
+.app-filter-row::-webkit-scrollbar {
+    display: none;
+}
+
+.app-chip,
+.app-filter {
+    border: 0;
+    white-space: nowrap;
+    border-radius: var(--border-radius-full);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.app-chip {
+    background: rgba(155, 77, 34, 0.08);
+    color: var(--color-primary-dark);
+    padding: var(--spacing-3) var(--spacing-4);
+}
+
+.app-filter {
+    background: rgba(155, 77, 34, 0.08);
+    color: var(--text-primary);
+    padding: var(--spacing-2) var(--spacing-4);
+}
+
+.app-chip.active,
+.app-filter.active {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--white);
+}
+
+.app-menu-list {
+    display: grid;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-4);
+}
+
+.app-menu-card {
+    overflow: hidden;
+    border-radius: var(--border-radius-xl);
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+.app-menu-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.app-menu-body {
+    padding: var(--spacing-4);
+}
+
+.app-menu-top,
+.app-menu-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.app-menu-top {
+    margin-bottom: var(--spacing-2);
+}
+
+.app-menu-category,
+.app-menu-badge {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    border-radius: var(--border-radius-full);
+    padding: var(--spacing-1) var(--spacing-3);
+}
+
+.app-menu-category {
+    background: rgba(155, 77, 34, 0.08);
+    color: var(--color-primary-dark);
+}
+
+.app-menu-badge {
+    background: rgba(191, 75, 44, 0.12);
+    color: var(--color-accent);
+}
+
+.app-menu-card h3 {
+    margin-bottom: var(--spacing-2);
+    color: var(--color-primary-dark);
+}
+
+.app-menu-card p {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-4);
+}
+
+.app-checkout-button {
+    width: 100%;
+    position: sticky;
+    bottom: var(--spacing-4);
+    border: 0;
+    padding: var(--spacing-4) var(--spacing-5);
+    border-radius: var(--border-radius-full);
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark));
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    box-shadow: var(--shadow-lg);
+}

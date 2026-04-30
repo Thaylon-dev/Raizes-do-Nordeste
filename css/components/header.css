@@ -1,0 +1,151 @@
+/*Estilos do cabeçalho e navegação*/
+
+header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--text-white);
+    padding: var(--spacing-4) var(--spacing-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    box-shadow: var(--shadow-md);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    cursor: pointer;
+    font-size: var(--text-xl);
+    font-weight: bold;
+}
+
+.logo-icon {
+    font-size: var(--text-3xl);
+}
+
+.logo-text {
+    font-size: var(--text-lg);
+}
+
+@media (min-width: 768px) {
+    .logo-text {
+        font-size: var(--text-xl);
+    }
+}
+
+/* Controles do header */
+.header-controls {
+    display: flex;
+    gap: var(--spacing-3);
+    align-items: center;
+}
+
+/* Ícones do header (carrinho, fidelidade, usuário) */
+.cart-icon,
+.loyalty-icon,
+.user-icon {
+    cursor: pointer;
+    font-size: var(--text-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--border-radius-full);
+    transition: all 0.3s ease;
+}
+
+.cart-icon:hover,
+.loyalty-icon:hover,
+.user-icon:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Menu do usuário dropdown */
+.user-menu {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-2);
+    z-index: var(--z-dropdown);
+    min-width: 180px;
+}
+
+.user-menu button {
+    width: 100%;
+    text-align: left;
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+}
+
+.user-menu button:hover {
+    background: var(--gray-100);
+}
+
+.header-actions {
+    position: relative;
+}
+
+.user-account-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 180px;
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    z-index: var(--z-dropdown);
+}
+
+.user-account-link,
+.user-account-logout {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    text-align: left;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
+
+.user-account-link:hover,
+.user-account-logout:hover {
+    background: var(--gray-100);
+}
+
+.mobile-account-panel {
+    margin-top: var(--spacing-2);
+    padding-top: var(--spacing-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-account-button {
+    width: 100%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-white);
+    text-align: left;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font: inherit;
+}
+
+.mobile-account-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

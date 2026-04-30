@@ -1,0 +1,60 @@
+/*Media queries para responsividade*/
+
+/* Tablet */
+@media (min-width: 768px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }    
+    .cart-main, .checkout-main {
+        padding: 0 var(--spacing-8);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .menu-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .cart-main, .checkout-main {
+        max-width: 1000px;
+    }
+}
+
+/* Desktop grande */
+@media (min-width: 1440px) {
+    .menu-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px) {
+    .logo-text {
+        display: none;
+    }
+    
+    .cart-icon, .loyalty-icon, .user-icon {
+        padding: var(--spacing-1) var(--spacing-2);
+        font-size: var(--text-base);
+    }
+    
+    .menu-card {
+        padding: var(--spacing-3);
+    }
+    
+    .payment-methods {
+        flex-direction: column;
+    }
+}
+
+/* Orientação paisagem em mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    header {
+        position: relative;
+    }
+    
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

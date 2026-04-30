@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Raízes do Nordeste - Comida nordestina autêntica. Peça online e acumule pontos!">
+    <title>Raízes do Nordeste | Cardápio Online</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <!-- aviso de privacidade -->
+    <div id="lgpd-banner" class="lgpd-banner">
+        <p>🌵 Utilizamos seus dados apenas para processar pedidos e programa de fidelidade. 
+           <a href="#" id="lgpd-saiba-mais" onclick="showPrivacyPolicy(); return false;">Saiba mais</a>
+        </p>
+        <button id="lgpd-aceitar" class="btn-primary">Aceitar</button>
+        <button id="lgpd-recusar" class="btn-secondary">Recusar</button>
+    </div>
+
+    <!-- topo -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-logo" onclick="location.href='index.html'">
+                <span class="header-logo-icon">🌵</span>
+                <span class="header-logo-text">Raízes do Nordeste</span>
+            </div>
+            
+            <nav class="header-nav">
+                <a href="index.html" class="header-nav-link active">Cardápio</a>
+                <a href="promotions.html" class="header-nav-link">Promoções</a>
+                <a href="orders.html" class="header-nav-link">Meus Pedidos</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="header-action" onclick="location.href='loyalty.html'">
+                    <span class="header-action-icon">⭐</span>
+                    <span class="header-action-text" id="points-display-header">0</span>
+                </div>
+                <div class="header-action" onclick="location.href='cart.html'">
+                    <span class="header-action-icon">🛒</span>
+                    <span class="header-action-text">Carrinho</span>
+                    <span class="header-action-badge" id="cart-count-header">0</span>
+                </div>
+                <div class="header-action" id="user-menu-trigger">
+                    <span class="header-action-icon">👤</span>
+                    <span class="header-action-text" id="user-name-display">Entrar</span>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span class="mobile-menu-icon"></span>
+            </button>
+        </div>
+        
+        <!-- menu no celular -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html" class="mobile-menu-link">Cardápio</a>
+            <a href="promotions.html" class="mobile-menu-link">Promoções</a>
+            <a href="orders.html" class="mobile-menu-link">Meus Pedidos</a>
+            <a href="loyalty.html" class="mobile-menu-link">⭐ Meus Pontos</a>
+            <a href="#" class="mobile-menu-link" id="user-mobile-trigger"><span id="user-mobile-label">👤 Entrar</span></a>
+            <div class="mobile-account-panel hidden" id="mobile-account-panel">
+                <a href="profile.html" class="mobile-menu-link">Meu Perfil</a>
+                <button type="button" class="mobile-account-button" id="mobile-logout-button">Sair da conta</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- conteudo principal -->
+    <main class="main-flex">
+        <!-- escolha da unidade -->
+        <section class="unit-selector">
+            <h2>📍 Escolha a unidade</h2>
+            <div class="unit-buttons" id="unit-buttons">
+                <!-- unidades entram aqui -->
+            </div>
+            <div class="channel-switcher">
+                <a href="index.html" class="channel-card active">
+                    <span>🌐</span>
+                    <strong>Web</strong>
+                    <small>Navegação completa no navegador</small>
+                </a>
+                <a href="app.html" class="channel-card">
+                    <span>📱</span>
+                    <strong>App</strong>
+                    <small>Fluxo mais rápido e mobile-first</small>
+                </a>
+                <a href="totem.html" class="channel-card">
+                    <span>🖥️</span>
+                    <strong>Totem</strong>
+                    <small>Autoatendimento em tela grande</small>
+                </a>
+            </div>
+        </section>
+
+        <!-- cardapio -->
+        <section class="menu-section">
+            <h2>📋 Cardápio</h2>
+            
+            <!-- filtros -->
+            <div class="category-filters" id="category-filters">
+                <!-- botoes de filtro -->
+            </div>
+
+            <!-- carregamento -->
+            <div id="loader" class="loader-container hidden">
+                <div class="loader"></div>
+                <p>Carregando cardápio...</p>
+            </div>
+
+            <!-- lista de pratos -->
+            <div id="menu-container" class="menu-container">
+                <!-- cards do cardapio -->
+            </div>
+        </section>
+    </main>
+
+    <!-- rodape -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title">Raízes do Nordeste</h4>
+                    <p class="footer-description">Comida nordestina autêntica, feita com amor e ingredientes selecionados.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Cardápio</a></li>
+                        <li><a href="promotions.html">Promoções</a></li>
+                        <li><a href="loyalty.html">Programa de Fidelidade</a></li>
+                        <li><a href="orders.html">Meus Pedidos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-contact">
+                        <li><span class="footer-contact-icon">📞</span> (85) 99999-9999</li>
+                        <li><span class="footer-contact-icon">✉️</span> contato@raizesnordeste.com</li>
+                        <li><span class="footer-contact-icon">📍</span> Fortaleza - CE</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="footer-description">Receba ofertas exclusivas!</p>
+                    <div class="footer-newsletter">
+                        <input type="email" class="newsletter-input" placeholder="Seu e-mail">
+                        <button class="newsletter-button">Assinar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2026 Raízes do Nordeste - Todos os direitos reservados
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="#" onclick="showPrivacyPolicy(); return false;">Política de Privacidade (LGPD)</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- login -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h3>🌵 Entrar ou Cadastrar</h3>
+            <input type="text" id="login-name" placeholder="Nome completo" class="modal-input">
+            <input type="email" id="login-email" placeholder="E-mail" class="modal-input">
+            <input type="tel" id="login-phone" placeholder="Telefone (opcional)" class="modal-input">
+            <button onclick="login()" class="btn-primary btn-large">Continuar</button>
+            <p class="lgpd-note">Seus dados serão usados conforme nossa Política de Privacidade (LGPD).</p>
+        </div>
+    </div>
+
+    <!-- politica de privacidade -->
+    <div id="privacy-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closePrivacyModal()">&times;</span>
+            <h3>🔒 Política de Privacidade - LGPD</h3>
+            <div class="privacy-content">
+                <p>Seus dados são coletados para:</p>
+                <ul>
+                    <li>Processamento de pedidos</li>
+                    <li>Programa de fidelidade (pontos)</li>
+                    <li>Comunicação sobre promoções (opcional)</li>
+                </ul>
+                <p>Você tem direito a:</p>
+                <ul>
+                    <li>Acessar seus dados</li>
+                    <li>Corrigir dados incorretos</li>
+                    <li>Solicitar exclusão dos dados</li>
+                </ul>
+                <p>Para mais informações, acesse <strong>Meu Perfil &gt; Privacidade</strong></p>
+            </div>
+            <button onclick="closePrivacyModal()" class="btn-primary">Entendi</button>
+        </div>
+    </div>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

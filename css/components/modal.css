@@ -1,0 +1,148 @@
+/*Estilos para modais (login, LGPD, etc.)*/
+
+/* Overlay do modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: var(--z-modal);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Conteúdo do modal */
+.modal-content {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-8);
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    animation: slideIn 0.3s ease;
+    box-shadow: var(--shadow-xl);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Botão fechar */
+.modal-content .close {
+    position: absolute;
+    top: var(--spacing-4);
+    right: var(--spacing-5);
+    font-size: var(--text-2xl);
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: all 0.3s ease;
+}
+
+.modal-content .close:hover {
+    color: var(--color-accent);
+    transform: scale(1.1);
+}
+
+/* Título do modal */
+.modal-content h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-6);
+    text-align: center;
+    font-size: var(--text-xl);
+}
+
+/* Inputs do modal */
+.modal-input {
+    width: 100%;
+    padding: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius-lg);
+    transition: all 0.3s ease;
+    font-size: var(--text-base);
+}
+
+.modal-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+/* Nota LGPD dentro do modal */
+.lgpd-note {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-top: var(--spacing-4);
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Botões do modal */
+.modal-buttons {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-6);
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+
+/* Modal de confirmação */
+.modal-confirm {
+    text-align: center;
+}
+
+.modal-confirm .icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-4);
+}
+
+.modal-confirm .icon.success {
+    color: var(--success);
+}
+
+.modal-confirm .icon.error {
+    color: var(--error);
+}
+
+.modal-confirm .icon.warning {
+    color: var(--warning);
+}
+
+.modal-confirm p {
+    margin-bottom: var(--spacing-6);
+    color: var(--text-primary);
+}
+
+/* Responsividade do modal */
+@media (max-width: 480px) {
+    .modal-content {
+        padding: var(--spacing-5);
+        width: 95%;
+    }
+    
+    .modal-content h3 {
+        font-size: var(--text-lg);
+    }
+}

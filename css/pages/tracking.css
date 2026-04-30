@@ -1,0 +1,213 @@
+/*Estilos da página de acompanhamento de pedido*/
+
+.tracking-main {
+    max-width: 800px;
+    margin: var(--spacing-8) auto;
+    padding: 0 var(--spacing-6);
+}
+
+.tracking-main h2 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-8);
+    text-align: center;
+}
+
+/* Status tracker horizontal */
+.tracking-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: var(--spacing-8) 0;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+/* Cada etapa do status */
+.status-step {
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.status-step.active {
+    opacity: 1;
+}
+
+.status-step.completed {
+    opacity: 1;
+}
+
+.status-step.completed .status-icon {
+    background: var(--success);
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Ícone do status */
+.status-step .status-icon {
+    font-size: 2rem;
+    background: var(--color-primary);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-3);
+    color: var(--white);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.status-step.active .status-icon {
+    background: var(--color-secondary);
+    color: var(--color-primary-dark);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.status-step span {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    display: block;
+}
+
+/* Linha de conexão entre etapas */
+.status-line {
+    flex: 1;
+    height: 3px;
+    background: var(--gray-300);
+    position: relative;
+    top: -30px;
+    z-index: 1;
+}
+
+/* Detalhes do pedido */
+.order-details {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-6);
+    margin: var(--spacing-6) 0;
+    box-shadow: var(--shadow-md);
+}
+
+.order-details h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+    border-bottom: 2px solid var(--gray-200);
+    padding-bottom: var(--spacing-2);
+}
+
+.order-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2) 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.order-info-row:last-child {
+    border-bottom: none;
+}
+
+.order-info-label {
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.order-info-value {
+    color: var(--text-primary);
+}
+
+/* Lista de itens do pedido */
+.order-items-list {
+    margin-top: var(--spacing-4);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2) 0;
+    font-size: var(--text-sm);
+}
+
+/* QR Code de retirada */
+.qr-code {
+    text-align: center;
+    margin: var(--spacing-6) 0;
+    padding: var(--spacing-4);
+    background: var(--gray-100);
+    border-radius: var(--border-radius-lg);
+}
+
+.qr-code .simulated-qr {
+    font-family: monospace;
+    font-size: var(--text-xs);
+    background: var(--white);
+    display: inline-block;
+    padding: var(--spacing-4);
+    border: 2px dashed var(--gray-400);
+}
+
+/* Status tracker vertical (mobile) */
+@media (max-width: 768px) {
+    .tracking-main {
+        margin: var(--spacing-6) auto;
+        padding: 0 var(--spacing-4);
+    }
+
+    .tracking-status {
+        flex-direction: column;
+        gap: var(--spacing-4);
+    }
+    
+    .status-line {
+        display: none;
+    }
+    
+    .status-step {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .status-step .status-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+    
+    .status-step span {
+        flex: 1;
+        text-align: left;
+    }
+
+    .order-details {
+        padding: var(--spacing-4);
+    }
+
+    .order-info-row,
+    .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

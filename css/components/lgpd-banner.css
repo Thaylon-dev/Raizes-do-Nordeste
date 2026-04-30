@@ -1,0 +1,77 @@
+/*Estilos do banner de consentimento LGPD*/
+
+.lgpd-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-primary-dark);
+    color: var(--white);
+    padding: var(--spacing-4) var(--spacing-6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+    z-index: var(--z-toast);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.lgpd-banner p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+}
+
+.lgpd-banner a {
+    color: var(--color-secondary);
+    text-decoration: underline;
+    transition: all 0.3s ease;
+}
+
+.lgpd-banner a:hover {
+    color: var(--color-secondary-dark);
+}
+
+.lgpd-banner .btn-primary,
+.lgpd-banner .btn-secondary {
+    padding: var(--spacing-2) var(--spacing-5);
+    font-size: var(--text-sm);
+}
+
+/* Banner no mobile */
+@media (max-width: 768px) {
+    .lgpd-banner {
+        padding: var(--spacing-3);
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-2);
+    }
+    
+    .lgpd-banner p {
+        font-size: var(--text-xs);
+    }
+    
+    .lgpd-banner .btn-primary,
+    .lgpd-banner .btn-secondary {
+        padding: var(--spacing-1) var(--spacing-4);
+        font-size: var(--text-xs);
+    }
+}
+
+/* Banner no desktop */
+@media (min-width: 1024px) {
+    .lgpd-banner {
+        padding: var(--spacing-3) var(--spacing-8);
+    }
+}

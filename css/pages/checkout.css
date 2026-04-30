@@ -1,0 +1,115 @@
+/*Estilos específicos da página de pagamento*/
+
+.checkout-main {
+    max-width: 600px;
+    margin: var(--spacing-8) auto;
+    padding: 0 var(--spacing-6);
+}
+
+.checkout-main h2 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-6);
+    text-align: center;
+}
+
+/* Métodos de pagamento */
+.payment-methods {
+    display: flex;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-6);
+}
+
+.payment-option {
+    background: var(--white);
+    padding: var(--spacing-4) var(--spacing-6);
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+}
+
+.payment-option:hover {
+    border-color: var(--color-primary);
+}
+
+.payment-option input {
+    margin-right: var(--spacing-2);
+}
+
+/* Formulários de pagamento */
+.payment-form {
+    background: var(--white);
+    padding: var(--spacing-6);
+    border-radius: var(--border-radius-xl);
+    margin-bottom: var(--spacing-6);
+    box-shadow: var(--shadow-md);
+}
+
+.payment-form input {
+    width: 100%;
+    padding: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--border-radius-lg);
+    transition: all 0.3s ease;
+}
+
+.payment-form input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+/* PIX */
+.pix-info {
+    text-align: center;
+}
+
+.simulated-qr {
+    background: var(--gray-100);
+    padding: var(--spacing-8);
+    text-align: center;
+    font-family: monospace;
+    margin: var(--spacing-4) 0;
+    border-radius: var(--border-radius-lg);
+    border: 2px dashed var(--gray-400);
+    overflow-wrap: anywhere;
+}
+
+/* Resumo do pedido */
+.order-summary {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+}
+
+.order-summary h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.final-total {
+    font-size: var(--text-2xl);
+    font-weight: bold;
+    color: var(--color-primary-dark);
+    margin-top: var(--spacing-4);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .checkout-main {
+        margin: var(--spacing-6) auto;
+        padding: 0 var(--spacing-4);
+    }
+
+    .payment-option,
+    .payment-form,
+    .order-summary {
+        padding: var(--spacing-4);
+    }
+}

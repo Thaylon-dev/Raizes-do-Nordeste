@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - Raízes do Nordeste</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-logo" onclick="location.href='index.html'">
+                <span class="header-logo-icon">🌵</span>
+                <span class="header-logo-text">Raízes do Nordeste</span>
+            </div>
+            <div class="header-actions">
+                <div class="header-action" id="user-menu-trigger">
+                    <span class="header-action-icon">👤</span>
+                    <span class="header-action-text" id="user-name-display">Entrar</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-main">
+        <h2>💳 Pagamento</h2>
+        
+        <!-- formas de pagamento -->
+        <div class="payment-methods">
+            <label class="payment-option">
+                <input type="radio" name="payment" value="pix" checked> 📱 PIX
+            </label>
+            <label class="payment-option">
+                <input type="radio" name="payment" value="money"> 💵 Dinheiro (na retirada)
+            </label>
+        </div>
+
+        <!-- pix -->
+        <div id="pix-form" class="payment-form">
+            <div class="pix-info">
+                <p>💰 Chave PIX: <strong>contato@raizesnordeste.com</strong></p>
+                <p>📱 Copie a chave ou use o QR Code abaixo (simulado)</p>
+                <div class="simulated-qr">[ QR CODE SIMULADO ]</div>
+            </div>
+            <div class="pix-timer">
+                <span>⏱️ Expira em:</span>
+                <span class="timer" id="pix-timer">05:00</span>
+            </div>
+        </div>
+
+        <!-- dinheiro -->
+        <div id="money-form" class="payment-form hidden">
+            <p>💰 Pagamento em dinheiro na retirada do pedido</p>
+            <p>Troco para: <input type="number" placeholder="Valor pago" id="money-amount" class="form-input"></p>
+        </div>
+
+        <!-- resumo do pedido -->
+        <div class="order-summary">
+            <h3>Resumo do pedido</h3>
+            <div id="checkout-summary"></div>
+            <div id="final-total" class="final-total"></div>
+        </div>
+
+        <button id="confirm-payment" class="btn-primary btn-large" onclick="processPayment()">
+            Confirmar Pedido
+        </button>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">© 2026 Raízes do Nordeste</div>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

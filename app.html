@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes App</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body class="app-channel-page">
+    <main class="app-channel-shell">
+        <section class="app-channel-top">
+            <span class="channel-badge">Canal App</span>
+            <h1>Peça pelo celular</h1>
+            <p>Fluxo rápido, toque simples e foco em recompra para representar a experiência de aplicativo.</p>
+        </section>
+
+        <section class="app-overview-card">
+            <div>
+                <span class="app-overview-label">Cliente</span>
+                <strong id="app-user">Convidado</strong>
+            </div>
+            <div>
+                <span class="app-overview-label">Pontos</span>
+                <strong id="app-points">0</strong>
+            </div>
+            <div>
+                <span class="app-overview-label">Carrinho</span>
+                <strong id="app-cart-count">0</strong>
+            </div>
+        </section>
+
+        <section class="app-section">
+            <div class="app-section-header">
+                <h2>Escolha a unidade</h2>
+                <a href="index.html">Ver versão web</a>
+            </div>
+            <div class="app-chip-row" id="app-unit-buttons"></div>
+        </section>
+
+        <section class="app-section">
+            <div class="app-section-header">
+                <h2>Cardápio</h2>
+                <a href="totem.html">Ver totem</a>
+            </div>
+            <div class="app-filter-row" id="app-category-filters"></div>
+            <div class="app-menu-list" id="app-menu-container"></div>
+        </section>
+
+        <button class="app-checkout-button" id="app-checkout-button">Ir para pagamento</button>
+    </main>
+
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h3>🌵 Entrar no app</h3>
+            <input type="text" id="login-name" placeholder="Nome completo" class="modal-input">
+            <input type="email" id="login-email" placeholder="E-mail" class="modal-input">
+            <input type="tel" id="login-phone" placeholder="Telefone (opcional)" class="modal-input">
+            <button onclick="login()" class="btn-primary btn-large">Continuar</button>
+            <p class="lgpd-note">Os dados ficam salvos apenas para simular o fluxo do aplicativo.</p>
+        </div>
+    </div>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

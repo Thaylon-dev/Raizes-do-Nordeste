@@ -1,0 +1,85 @@
+/*Estilos do rodapé*/
+
+footer:not(.app-footer) {
+    background: var(--color-primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: var(--spacing-6);
+    margin-top: var(--spacing-12);
+    font-size: var(--text-sm);
+}
+
+footer:not(.app-footer) p {
+    margin: var(--spacing-2) 0;
+}
+
+footer:not(.app-footer) a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+footer:not(.app-footer) a:hover {
+    color: var(--color-secondary-dark);
+    text-decoration: underline;
+}
+
+/* Links do footer */
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-6);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-4);
+}
+
+.footer-links a {
+    color: var(--gray-300);
+    font-size: var(--text-sm);
+}
+
+.footer-links a:hover {
+    color: var(--color-secondary);
+}
+
+/* Social icons */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+}
+
+.social-icons a {
+    font-size: var(--text-xl);
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+/* Copyright */
+.copyright {
+    font-size: var(--text-xs);
+    color: var(--gray-400);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-4);
+    margin-top: var(--spacing-4);
+}
+
+/* Footer responsivo */
+@media (max-width: 768px) {
+    footer:not(.app-footer) {
+        padding: var(--spacing-4);
+    }
+    
+    .footer-links {
+        gap: var(--spacing-3);
+        flex-direction: column;
+    }
+    
+    .social-icons {
+        gap: var(--spacing-3);
+    }
+}

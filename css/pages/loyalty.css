@@ -1,0 +1,262 @@
+/*Estilos da página de fidelidade*/
+
+.loyalty-main {
+    max-width: 800px;
+    margin: var(--spacing-8) auto;
+    padding: 0 var(--spacing-6);
+}
+
+.loyalty-main h2 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-6);
+    text-align: center;
+}
+
+/* Card de pontos (destaque) */
+.points-card {
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark));
+    border-radius: var(--border-radius-2xl);
+    padding: var(--spacing-8);
+    text-align: center;
+    margin-bottom: var(--spacing-8);
+    box-shadow: var(--shadow-lg);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px rgba(255, 209, 102, 0.3);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+    }
+}
+
+.points-amount {
+    margin-bottom: var(--spacing-4);
+}
+
+.points-number {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--color-primary-dark);
+    display: block;
+    line-height: 1;
+}
+
+.points-label {
+    font-size: var(--text-base);
+    color: var(--color-primary-dark);
+    font-weight: 500;
+}
+
+/* Barra de progresso */
+.points-progress {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--border-radius-full);
+    height: 12px;
+    overflow: hidden;
+    margin: var(--spacing-4) 0;
+}
+
+.progress-bar {
+    background: var(--color-primary-dark);
+    height: 100%;
+    border-radius: var(--border-radius-full);
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* Próximo nível */
+.next-level-info {
+    font-size: var(--text-sm);
+    color: var(--color-primary-dark);
+    margin-top: var(--spacing-2);
+}
+
+/* Seção de recompensas */
+.rewards-section {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-8);
+    box-shadow: var(--shadow-md);
+}
+
+.rewards-section h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.rewards-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.reward-item {
+    background: var(--gray-100);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.reward-item:hover {
+    transform: translateX(5px);
+    background: var(--gray-200);
+}
+
+.reward-info {
+    flex: 1;
+}
+
+.reward-name {
+    font-weight: bold;
+    color: var(--color-primary-dark);
+    display: block;
+    margin-bottom: var(--spacing-1);
+}
+
+.reward-points {
+    font-size: var(--text-sm);
+    color: var(--color-secondary-dark);
+    font-weight: bold;
+}
+
+.reward-points::before {
+    content: "⭐ ";
+}
+
+.reward-description {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-top: var(--spacing-1);
+}
+
+.reward-actions button {
+    padding: var(--spacing-2) var(--spacing-4);
+}
+
+/* Botão de resgatar desabilitado */
+.reward-item.disabled {
+    opacity: 0.5;
+    filter: grayscale(0.2);
+}
+
+.reward-item.disabled button {
+    cursor: not-allowed;
+}
+
+/* Histórico de pontos */
+.history-section {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-8);
+    box-shadow: var(--shadow-md);
+}
+
+.history-section h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.points-history {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-3);
+    border-bottom: 1px solid var(--gray-200);
+    transition: all 0.3s ease;
+}
+
+.history-item:hover {
+    background: var(--gray-100);
+}
+
+.history-date {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.history-description {
+    flex: 1;
+    margin-left: var(--spacing-3);
+    font-size: var(--text-sm);
+}
+
+.history-points {
+    font-weight: bold;
+}
+
+.history-points.earned {
+    color: var(--success);
+}
+
+.history-points.earned::before {
+    content: "+";
+}
+
+.history-points.spent {
+    color: var(--error);
+}
+
+.history-points.spent::before {
+    content: "-";
+}
+
+/* Mensagem quando não há histórico */
+.empty-history {
+    text-align: center;
+    padding: var(--spacing-8);
+    color: var(--text-muted);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .loyalty-main {
+        margin: var(--spacing-6) auto;
+        padding: 0 var(--spacing-4);
+    }
+
+    .points-card,
+    .rewards-section,
+    .history-section {
+        padding: var(--spacing-4);
+    }
+
+    .points-number {
+        font-size: 3rem;
+    }
+    
+    .reward-item {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-3);
+    }
+    
+    .reward-info {
+        text-align: center;
+    }
+    
+    .history-item {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-2);
+    }
+    
+    .history-description {
+        margin-left: 0;
+    }
+}

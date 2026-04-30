@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes Totem</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body class="totem-channel-page">
+    <main class="totem-shell">
+        <section class="totem-hero">
+            <div>
+                <span class="channel-badge">Canal Totem</span>
+                <h1>Autoatendimento rápido</h1>
+                <p>Fluxo pensado para tela grande, toque direto e finalização sem etapas desnecessárias.</p>
+            </div>
+            <div class="totem-hero-actions">
+                <a href="index.html" class="btn-secondary">Versão web</a>
+                <a href="app.html" class="btn-primary">Versão app</a>
+            </div>
+        </section>
+
+        <section class="totem-layout">
+            <div class="totem-catalog">
+                <div class="totem-panel">
+                    <h2>Cardápio do totem</h2>
+                    <div class="totem-filter-row" id="totem-category-filters"></div>
+                    <div class="totem-menu-grid" id="totem-menu-container"></div>
+                </div>
+            </div>
+
+            <aside class="totem-summary">
+                <div class="totem-summary-card">
+                    <h2>Resumo do pedido</h2>
+                    <div class="totem-cart-items" id="totem-cart-items"></div>
+                    <div class="totem-summary-row">
+                        <span>Subtotal</span>
+                        <strong id="totem-subtotal">R$ 0,00</strong>
+                    </div>
+                    <div class="totem-summary-row total">
+                        <span>Total</span>
+                        <strong id="totem-total">R$ 0,00</strong>
+                    </div>
+                    <button class="btn-primary btn-large" id="totem-checkout-button">Avançar para pagamento</button>
+                </div>
+            </aside>
+        </section>
+    </main>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

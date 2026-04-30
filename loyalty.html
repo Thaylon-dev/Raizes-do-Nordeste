@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pontos - Raízes do Nordeste</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-logo" onclick="location.href='index.html'">
+                <span class="header-logo-icon">🌵</span>
+                <span class="header-logo-text">Raízes do Nordeste</span>
+            </div>
+            <div class="header-actions">
+                <div class="header-action" onclick="location.href='loyalty.html'">
+                    <span class="header-action-icon">⭐</span>
+                    <span class="header-action-text" id="points-display-header">0</span>
+                </div>
+                <div class="header-action" id="user-menu-trigger">
+                    <span class="header-action-icon">👤</span>
+                    <span class="header-action-text" id="user-name-display">Entrar</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="loyalty-main">
+        <h2>⭐ Programa de Fidelidade</h2>
+        
+        <!-- resumo dos pontos -->
+        <div class="points-card">
+            <div class="points-amount">
+                <span class="points-number" id="loyalty-points">0</span>
+                <span class="points-label">pontos acumulados</span>
+            </div>
+            <div class="points-progress">
+                <div class="progress-bar" id="points-progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="next-level-info">
+                💡 Próximo desconto: <strong id="next-discount">100 pontos = R$10</strong>
+            </p>
+        </div>
+
+        <!-- niveis -->
+        <div class="loyalty-levels">
+            <div class="level-item" data-level="bronze">
+                <div class="level-name">🥉 Bronze</div>
+                <div class="level-min-points">0 pontos</div>
+            </div>
+            <div class="level-item" data-level="silver">
+                <div class="level-name">🥈 Prata</div>
+                <div class="level-min-points">500 pontos</div>
+            </div>
+            <div class="level-item" data-level="gold">
+                <div class="level-name">🥇 Ouro</div>
+                <div class="level-min-points">1000 pontos</div>
+            </div>
+            <div class="level-item" data-level="diamond">
+                <div class="level-name">💎 Diamante</div>
+                <div class="level-min-points">2000 pontos</div>
+            </div>
+        </div>
+
+        <!-- recompensas -->
+        <div class="rewards-section">
+            <h3>🎁 Recompensas disponíveis</h3>
+            <div id="rewards-list" class="rewards-list">
+                <!-- lista de recompensas -->
+            </div>
+        </div>
+
+        <!-- historico -->
+        <div class="history-section">
+            <h3>📜 Histórico de pontos</h3>
+            <div id="points-history" class="points-history">
+                <!-- movimentacoes dos pontos -->
+            </div>
+        </div>
+
+        <button onclick="location.href='index.html'" class="btn-secondary">
+            Voltar ao Cardápio
+        </button>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">© 2026 Raízes do Nordeste</div>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

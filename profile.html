@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Raízes do Nordeste</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-logo" onclick="location.href='index.html'">
+                <span class="header-logo-icon">🌵</span>
+                <span class="header-logo-text">Raízes do Nordeste</span>
+            </div>
+            <div class="header-actions">
+                <div class="header-action" id="user-menu-trigger">
+                    <span class="header-action-icon">👤</span>
+                    <span class="header-action-text" id="user-name-display">Entrar</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-main">
+        <section class="page-hero profile-hero">
+            <span class="page-eyebrow">Conta</span>
+            <h2>👤 Meu Perfil</h2>
+            <p class="page-subtitle">Centralize seus dados, enderecos e preferencias de privacidade em um painel mais claro e organizado.</p>
+        </section>
+        
+        <div class="profile-tabs">
+            <div class="tabs-header">
+                <button class="tab-button active" data-tab="info">Informações</button>
+                <button class="tab-button" data-tab="address">Endereços</button>
+                <button class="tab-button" data-tab="privacy">Privacidade (LGPD)</button>
+            </div>
+            
+            <!-- informacoes -->
+            <div class="tab-content active" id="tab-info">
+                <div class="profile-form">
+                    <div class="profile-panel-intro">
+                        <span class="profile-panel-icon">🌵</span>
+                        <div>
+                            <h3>Dados da conta</h3>
+                            <p class="text-muted">Atualize suas informacoes para agilizar pedidos e manter seu cadastro sempre certo.</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nome completo</label>
+                        <input type="text" id="profile-name" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" id="profile-email" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Telefone</label>
+                        <input type="tel" id="profile-phone" class="form-input">
+                    </div>
+                    <button class="btn-primary" onclick="updateProfile()">Salvar alterações</button>
+                </div>
+            </div>
+            
+            <!-- enderecos -->
+            <div class="tab-content" id="tab-address">
+                <div class="profile-panel-intro">
+                    <span class="profile-panel-icon">📍</span>
+                    <div>
+                        <h3>Seus enderecos</h3>
+                        <p class="text-muted">Gerencie locais salvos para facilitar futuras entregas ou retiradas.</p>
+                    </div>
+                </div>
+                <div id="address-list" class="address-list"></div>
+                <button class="btn-secondary" onclick="addAddress()">+ Adicionar endereço</button>
+            </div>
+            
+            <!-- privacidade -->
+            <div class="tab-content" id="tab-privacy">
+                <div class="lgpd-section">
+                    <div class="profile-panel-intro">
+                        <span class="profile-panel-icon">🔒</span>
+                        <div>
+                            <h3>Privacidade e controle</h3>
+                            <p class="text-muted">Escolha como seus dados sao usados e revise seus direitos com transparência.</p>
+                        </div>
+                    </div>
+                    <h3>🔒 Seus dados</h3>
+                    <p>De acordo com a Lei Geral de Proteção de Dados (LGPD), você tem os seguintes direitos:</p>
+                    <ul>
+                        <li>✅ Acessar seus dados pessoais</li>
+                        <li>✅ Corrigir dados incorretos</li>
+                        <li>✅ Solicitar exclusão dos dados</li>
+                        <li>✅ Revogar consentimento</li>
+                    </ul>
+                    
+                    <div class="consent-box">
+                        <h4>Consentimento de uso de dados</h4>
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="consent-marketing">
+                            <span>Receber comunicações sobre promoções e ofertas</span>
+                        </label>
+                        <button class="btn-primary" onclick="updateConsent()">Atualizar preferências</button>
+                    </div>
+                    
+                    <div class="danger-zone">
+                        <h4>⚠️ Área de risco</h4>
+                        <button class="btn-remove" onclick="requestDataDeletion()">Solicitar exclusão da minha conta</button>
+                        <p class="text-muted"><small>Esta ação é irreversível e remove todos os seus dados do sistema.</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">© 2026 Raízes do Nordeste</div>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+
+</body>
+</html>

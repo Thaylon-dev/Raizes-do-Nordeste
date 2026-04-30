@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhar Pedido - Raízes do Nordeste</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-logo" onclick="location.href='index.html'">
+                <span class="header-logo-icon">🌵</span>
+                <span class="header-logo-text">Raízes do Nordeste</span>
+            </div>
+            <div class="header-actions">
+                <div class="header-action" id="user-menu-trigger">
+                    <span class="header-action-icon">👤</span>
+                    <span class="header-action-text" id="user-name-display">Entrar</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="tracking-main">
+        <h2>📦 Acompanhar Pedido</h2>
+        
+        <!-- andamento do pedido -->
+        <div class="tracking-status" id="tracking-status">
+            <div class="status-step" data-step="received">
+                <div class="status-icon">📋</div>
+                <span>Pedido Recebido</span>
+            </div>
+            <div class="status-line"></div>
+            <div class="status-step" data-step="preparing">
+                <div class="status-icon">👨‍🍳</div>
+                <span>Em Preparo</span>
+            </div>
+            <div class="status-line"></div>
+            <div class="status-step" data-step="ready">
+                <div class="status-icon">✅</div>
+                <span>Pronto para Retirada</span>
+            </div>
+            <div class="status-line"></div>
+            <div class="status-step" data-step="completed">
+                <div class="status-icon">🎉</div>
+                <span>Pedido Retirado</span>
+            </div>
+        </div>
+
+        <!-- detalhes -->
+        <div id="order-details" class="order-details">
+            <!-- conteudo do pedido -->
+        </div>
+
+        <!-- retirada -->
+        <div id="qr-retirada" class="qr-code hidden">
+            <p>📱 Apresente este QR Code na retirada:</p>
+            <div class="simulated-qr">[ QR CODE DO PEDIDO ]</div>
+        </div>
+
+        <!-- avaliacao -->
+        <div id="order-rating" class="order-rating hidden">
+            <h4>Avalie seu pedido</h4>
+            <div class="stars" id="rating-stars">
+                <span class="star" data-rating="1">☆</span>
+                <span class="star" data-rating="2">☆</span>
+                <span class="star" data-rating="3">☆</span>
+                <span class="star" data-rating="4">☆</span>
+                <span class="star" data-rating="5">☆</span>
+            </div>
+            <button class="btn-primary" onclick="submitRating()">Enviar avaliação</button>
+        </div>
+
+        <button onclick="location.href='index.html'" class="btn-secondary">
+            Voltar ao Cardápio
+        </button>
+        <button onclick="reorder()" class="reorder-button" id="reorder-btn">
+            🔄 Reordenar
+        </button>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">© 2026 Raízes do Nordeste</div>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

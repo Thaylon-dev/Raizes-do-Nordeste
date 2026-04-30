@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho - Raízes do Nordeste</title>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <!-- topo -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-logo" onclick="location.href='index.html'">
+                <span class="header-logo-icon">🌵</span>
+                <span class="header-logo-text">Raízes do Nordeste</span>
+            </div>
+            <div class="header-actions">
+                <div class="header-action" onclick="location.href='cart.html'">
+                    <span class="header-action-icon">🛒</span>
+                    <span class="header-action-text">Carrinho</span>
+                    <span class="header-action-badge" id="cart-count-header">0</span>
+                </div>
+                <div class="header-action" id="user-menu-trigger">
+                    <span class="header-action-icon">👤</span>
+                    <span class="header-action-text" id="user-name-display">Entrar</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- conteudo -->
+    <main class="cart-main">
+        <h2>🛍️ Seu Pedido</h2>
+        
+        <div id="cart-items" class="cart-items">
+            <!-- itens do carrinho -->
+        </div>
+        
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">R$ 0,00</span>
+            </div>
+            <div class="summary-row">
+                <span>Desconto (fidelidade):</span>
+                <span id="discount">- R$ 0,00</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span id="total">R$ 0,00</span>
+            </div>
+            
+            <div class="loyalty-info" id="loyalty-info">
+                <p>⭐ Você tem <span id="user-points">0</span> pontos</p>
+                <p><small>A cada R$10 = 1 ponto | 100 pontos = R$10 de desconto</small></p>
+            </div>
+            
+            <button id="checkout-btn" class="btn-primary btn-large" onclick="goToCheckout()">
+                Continuar para Pagamento
+            </button>
+            <button class="btn-secondary" onclick="location.href='index.html'">
+                + Adicionar mais itens
+            </button>
+        </div>
+    </main>
+
+    <!-- rodape -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">© 2026 Raízes do Nordeste</div>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

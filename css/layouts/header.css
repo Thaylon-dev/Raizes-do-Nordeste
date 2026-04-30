@@ -1,0 +1,295 @@
+/*Estrutura e posicionamento do header para diferentes telas*/
+
+/* Layout principal do header */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-sticky);
+    background:
+        linear-gradient(135deg, rgba(224, 176, 75, 0.22), transparent 42%),
+        linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid rgba(224, 176, 75, 0.2);
+}
+
+.app-header + main {
+    padding-top: calc(var(--header-height) + var(--spacing-4));
+}
+
+/* Container do header */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-3) var(--spacing-6);
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Logo - layout */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.header-logo:hover {
+    transform: scale(1.02);
+}
+
+.header-logo-icon {
+    font-size: var(--text-2xl);
+}
+
+.header-logo-text {
+    font-size: var(--text-lg);
+    font-weight: bold;
+    color: var(--white);
+}
+
+/* Navegação desktop */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+}
+
+.header-nav-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: var(--spacing-2) var(--spacing-1);
+    position: relative;
+}
+
+.header-nav-link:hover {
+    color: var(--color-secondary);
+}
+
+.header-nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-secondary);
+    border-radius: var(--border-radius-full);
+}
+
+/* Ações do header (carrinho, usuário, pontos) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.header-action {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    background: rgba(255, 248, 236, 0.14);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--border-radius-full);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--white);
+    position: relative;
+}
+
+.header-action:hover {
+    background: rgba(255, 248, 236, 0.24);
+    transform: translateY(-2px);
+}
+
+.header-action-icon {
+    font-size: var(--text-lg);
+}
+
+.header-action-text {
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+/* Badge do carrinho */
+.header-action-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--color-accent);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* Menu mobile (hamburguer) */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-2);
+}
+
+.mobile-menu-icon {
+    width: 25px;
+    height: 3px;
+    background: var(--white);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-icon::before,
+.mobile-menu-icon::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 3px;
+    background: var(--white);
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-icon::before {
+    top: -8px;
+}
+
+.mobile-menu-icon::after {
+    bottom: -8px;
+}
+
+/* Menu mobile aberto */
+.mobile-menu-toggle.active .mobile-menu-icon {
+    background: transparent;
+}
+
+.mobile-menu-toggle.active .mobile-menu-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.mobile-menu-toggle.active .mobile-menu-icon::after {
+    transform: rotate(-45deg);
+    bottom: 0;
+}
+
+/* Menu mobile dropdown */
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background:
+        linear-gradient(180deg, rgba(224, 176, 75, 0.12), transparent 22%),
+        var(--color-primary-dark);
+    padding: var(--spacing-4);
+    flex-direction: column;
+    gap: var(--spacing-2);
+    z-index: var(--z-dropdown);
+    box-shadow: var(--shadow-lg);
+}
+
+.mobile-menu.open {
+    display: flex;
+}
+
+.mobile-menu-link {
+    color: var(--white);
+    text-decoration: none;
+    padding: var(--spacing-3);
+    border-radius: var(--border-radius-lg);
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Header transparente (para páginas específicas) */
+.app-header.transparent {
+    background: transparent;
+    box-shadow: none;
+}
+
+.app-header.transparent .header-action {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Header com sombra ao scroll */
+.app-header.scrolled {
+    background: var(--color-primary-dark);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .app-header + main {
+        padding-top: calc(var(--header-height-mobile) + var(--spacing-3));
+    }
+
+    .header-container {
+        padding: var(--spacing-2) var(--spacing-4);
+    }
+    
+    .header-nav {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .header-action-text {
+        display: none;
+    }
+    
+    .header-action {
+        padding: var(--spacing-2);
+    }
+    
+    .header-logo-text {
+        font-size: var(--text-base);
+    }
+    
+    .header-logo-icon {
+        font-size: var(--text-xl);
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header-nav {
+        gap: var(--spacing-3);
+    }
+    
+    .header-nav-link {
+        font-size: var(--text-sm);
+    }
+}
+
+/* Desktop grande */
+@media (min-width: 1400px) {
+    .header-container {
+        padding: var(--spacing-4) var(--spacing-8);
+    }
+    
+    .header-logo-text {
+        font-size: var(--text-xl);
+    }
+    
+    .header-logo-icon {
+        font-size: var(--text-3xl);
+    }
+}
